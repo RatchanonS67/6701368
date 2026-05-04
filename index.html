@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="รีวิวสถานที่ท่องเที่ยวยอดนิยมในประเทศไทย - ค้นหา อ่านรีวิว และแชร์ประสบการณ์ของคุณ">
+    <title>PlaceHub — รีวิวสถานที่ท่องเที่ยว</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <span class="logo-icon">📍</span>
+                <span class="logo-text">PlaceHub</span>
+            </a>
+            <div class="nav-links">
+                <a href="#places" class="nav-link">สถานที่</a>
+                <a href="#categories" class="nav-link">หมวดหมู่</a>
+                <a href="#top-rated" class="nav-link">ยอดนิยม</a>
+            </div>
+            <button class="nav-cta" id="btn-add-place">
+                <span>+ เพิ่มรีวิว</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-bg-overlay"></div>
+        <div class="hero-particles" id="hero-particles"></div>
+        <div class="hero-content">
+            <div class="hero-badge">🌟 แพลตฟอร์มรีวิวสถานที่อันดับ 1</div>
+            <h1 class="hero-title">
+                ค้นพบสถานที่<br>
+                <span class="gradient-text">สุดพิเศษ</span>
+            </h1>
+            <p class="hero-subtitle">อ่านรีวิวจริง จากผู้ใช้จริง เพื่อการเดินทางที่ดีที่สุดของคุณ</p>
+            <div class="hero-search">
+                <div class="search-icon">🔍</div>
+                <input type="text" id="search-input" placeholder="ค้นหาสถานที่ เช่น วัด, ทะเล, ภูเขา..." autocomplete="off">
+                <button class="search-btn" id="search-btn">ค้นหา</button>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number" data-target="1250">0</span>
+                    <span class="stat-label">สถานที่</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="8400">0</span>
+                    <span class="stat-label">รีวิว</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="5200">0</span>
+                    <span class="stat-label">ผู้ใช้งาน</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-scroll-indicator">
+            <span>เลื่อนลง</span>
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories" id="categories">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">หมวดหมู่</span>
+                <h2 class="section-title">สำรวจตามประเภท</h2>
+                <p class="section-subtitle">เลือกประเภทสถานที่ที่คุณสนใจ</p>
+            </div>
+            <div class="category-grid">
+                <button class="category-card active" data-category="all">
+                    <div class="category-icon">🌏</div>
+                    <span class="category-name">ทั้งหมด</span>
+                    <span class="category-count">12</span>
+                </button>
+                <button class="category-card" data-category="temple">
+                    <div class="category-icon">🛕</div>
+                    <span class="category-name">วัด</span>
+                    <span class="category-count">3</span>
+                </button>
+                <button class="category-card" data-category="beach">
+                    <div class="category-icon">🏖️</div>
+                    <span class="category-name">ทะเล</span>
+                    <span class="category-count">3</span>
+                </button>
+                <button class="category-card" data-category="mountain">
+                    <div class="category-icon">⛰️</div>
+                    <span class="category-name">ภูเขา</span>
+                    <span class="category-count">2</span>
+                </button>
+                <button class="category-card" data-category="market">
+                    <div class="category-icon">🏬</div>
+                    <span class="category-name">ตลาด</span>
+                    <span class="category-count">2</span>
+                </button>
+                <button class="category-card" data-category="park">
+                    <div class="category-icon">🌿</div>
+                    <span class="category-name">สวนสาธารณะ</span>
+                    <span class="category-count">2</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Places -->
+    <section class="places" id="places">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">แนะนำ</span>
+                <h2 class="section-title">สถานที่ยอดนิยม</h2>
+                <p class="section-subtitle">สถานที่ที่ได้รับรีวิวดีที่สุดจากผู้ใช้งาน</p>
+            </div>
+            <div class="places-grid" id="places-grid">
+                <!-- Places will be rendered by JS -->
+            </div>
+            <div class="no-results" id="no-results" style="display:none;">
+                <div class="no-results-icon">🔍</div>
+                <h3>ไม่พบสถานที่</h3>
+                <p>ลองค้นหาด้วยคำอื่น หรือเลือกหมวดหมู่อื่น</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Top Rated Section -->
+    <section class="top-rated" id="top-rated">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">⭐ Top Rated</span>
+                <h2 class="section-title">สถานที่คะแนนสูงสุด</h2>
+                <p class="section-subtitle">3 อันดับสถานที่ที่ได้คะแนนสูงสุดจากผู้ใช้งาน</p>
+            </div>
+            <div class="top-rated-list" id="top-rated-list">
+                <!-- Rendered by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Review Modal -->
+    <div class="modal-overlay" id="review-modal">
+        <div class="modal">
+            <button class="modal-close" id="modal-close">&times;</button>
+            <div class="modal-header">
+                <h2 class="modal-title" id="modal-title">เขียนรีวิว</h2>
+                <p class="modal-subtitle" id="modal-subtitle"></p>
+            </div>
+            <form class="review-form" id="review-form">
+                <input type="hidden" id="review-place-id">
+                
+                <div class="form-group">
+                    <label class="form-label">ให้คะแนน</label>
+                    <div class="star-rating" id="star-rating">
+                        <button type="button" class="star" data-rating="1">★</button>
+                        <button type="button" class="star" data-rating="2">★</button>
+                        <button type="button" class="star" data-rating="3">★</button>
+                        <button type="button" class="star" data-rating="4">★</button>
+                        <button type="button" class="star" data-rating="5">★</button>
+                    </div>
+                    <span class="rating-text" id="rating-text">เลือกคะแนน</span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="reviewer-name">ชื่อผู้รีวิว</label>
+                    <input type="text" id="reviewer-name" class="form-input" placeholder="ใส่ชื่อของคุณ" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="review-text">รีวิวของคุณ</label>
+                    <textarea id="review-text" class="form-textarea" placeholder="แชร์ประสบการณ์ของคุณ..." rows="4" required></textarea>
+                </div>
+
+                <button type="submit" class="form-submit" id="form-submit">
+                    <span>ส่งรีวิว</span>
+                    <span class="submit-icon">→</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Place Detail Modal -->
+    <div class="modal-overlay" id="detail-modal">
+        <div class="modal modal-detail">
+            <button class="modal-close" id="detail-close">&times;</button>
+            <div class="detail-content" id="detail-content">
+                <!-- Rendered by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <span class="toast-icon">✅</span>
+        <span class="toast-text" id="toast-text">สำเร็จ!</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="logo-icon">📍</span>
+                    <span class="logo-text">PlaceHub</span>
+                    <p class="footer-desc">แพลตฟอร์มรีวิวสถานที่ท่องเที่ยวอันดับ 1 ของไทย</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#places">สถานที่</a>
+                    <a href="#categories">หมวดหมู่</a>
+                    <a href="#top-rated">ยอดนิยม</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 PlaceHub. สร้างด้วย ❤️ สำหรับนักเดินทาง</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
